@@ -1,0 +1,33 @@
+---
+import { GeistSans } from 'geist/font/sans';
+// Import other Geist variants as needed: GeistMono, GeistSerif, etc.
+// Branding: override CSS variables for ALTEC colors while keeping Geist structure
+const { title = 'ALTEC Solutions | Managed IT Springfield MO', description = 'Proactive managed IT services for Springfield and Missouri businesses.' } = Astro.props;
+---
+<html lang="en" class={GeistSans.className}>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <!-- Open Graph, canonical, etc. to be added -->
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    /* Geist design tokens adapted to ALTEC branding */
+    --background: #ffffff;
+    --foreground: #0a0a0a;
+    /* Add ALTEC primary colors, accents here */
+  }
+  body {
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+    margin: 0;
+  }
+</style>

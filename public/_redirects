@@ -1,0 +1,9 @@
+# Cloudflare Pages redirects for SEO preservation
+# Example: map old paths to new ones with 301
+# /old-path /new-path 301
+
+# Add specific redirects based on current altecusa.com structure
+# /about-us /about 301
+# /it-services/* /services/:splat 301
+# /support /support 301
+# etc.
