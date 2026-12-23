@@ -1,9 +1,66 @@
-# Cloudflare Pages redirects for SEO preservation
-# Example: map old paths to new ones with 301
-# /old-path /new-path 301
-
-# Add specific redirects based on current altecusa.com structure
-# /about-us /about 301
-# /it-services/* /services/:splat 301
-# /support /support 301
-# etc.
+# Preserve high-traffic legacy URLs and send retired Joomla paths to the closest live page.
+/about-us/our-difference /about-us 301
+/about-us/it-industry-secret /about-us 301
+/about-us/employment /about-us 301
+/about-us/refer-a-colleague-or-friend /contact 301
+/free-consultation /contact 301
+/it-services/managed-it-services/it-consulting /it-services/managed-it-services 301
+/it-services/managed-it-services/remote-monitoring-maintenance /it-services/managed-it-services/managed-services 301
+/it-services/managed-it-services/vendor-management /it-services/managed-it-services 301
+/it-services/managed-it-services/vmware-virtualization /it-services/managed-it-services/professional-server-support 301
+/it-services/managed-it-services/microsoft-hyper-v /it-services/managed-it-services/professional-server-support 301
+/it-services/managed-it-services/desktop-monitoring-and-management /it-services/managed-it-services/comprehensive-it-support 301
+/it-services/managed-it-services/staffing-services /it-services/managed-it-services 301
+/it-services/managed-it-services/vcio /it-services/managed-it-services 301
+/it-services/managed-it-services/business-computing-assessment /contact 301
+/it-services/security-services/unified-threat-management /it-services/security-services/network-security 301
+/it-services/security-services/content-filtering /it-services/security-services 301
+/it-services/security-services/digital-surveillance /it-services/security-services 301
+/it-services/security-services/sophos-security-solutions /it-services/security-services 301
+/it-services/security-services/email-encryption /it-services/security-services 301
+/it-services/security-services/cisco-certified-solutions /it-services/security-services 301
+/it-services/security-services/fully-hosted-security-as-a-service /it-services/security-services 301
+/it-services/security-services/business-security /it-services/security-services 301
+/it-services/security-services/asset-tracking /it-services/security-services 301
+/it-services/security-services/access-control-solutions /it-services/security-services 301
+/it-services/cloud-computing-services/hosted-microsoft-exchange /it-services/cloud-computing-services 301
+/it-services/cloud-computing-services/hosted-server /it-services/cloud-computing-services 301
+/it-services/cloud-computing-services/hosted-desktop /it-services/cloud-computing-services 301
+/it-services/cloud-computing-services/hardware-virtualization /it-services/cloud-computing-services 301
+/it-services/cloud-computing-services/cloud-bdr-sync /it-services/data-services/backup-disaster-recovery 301
+/it-services/cloud-computing-services/dropbox-storage-for-business /it-services/cloud-computing-services 301
+/it-services/cloud-computing-services/microsoft-azure /it-services/cloud-computing-services 301
+/it-services/cloud-computing-services/cloud-hosted-voip /it-services/cloud-computing-services 301
+/it-services/cloud-computing-services/amazon-web-services /it-services/cloud-computing-services 301
+/it-services/cloud-computing-services/data-warehousing /it-services/cloud-computing-services 301
+/it-services/cloud-computing-services/centrestack /it-services/cloud-computing-services 301
+/it-services/data-services /it-services/data-services/backup-disaster-recovery 301
+/it-services/data-services/data-recovery /it-services/data-services/backup-disaster-recovery 301
+/it-services/data-services/disaster-recovery-as-a-service /it-services/data-services/backup-disaster-recovery 301
+/it-services/hardware-services /it-services 301
+/it-services/hardware-services/* /it-services 301
+/it-services/software-services /it-services/cloud-computing-services 301
+/it-services/software-services/* /it-services/cloud-computing-services 301
+/it-services/business-communication /it-services 301
+/it-services/business-communication/* /it-services 301
+/it-services/industry-specific/healthcare-it /it-services/industry-specific 301
+/it-services/industry-specific/emr /it-services/industry-specific 301
+/it-services/industry-specific/legal-technology-solutions /it-services/industry-specific 301
+/it-services/industry-specific/point-of-sale-technologies /it-services/industry-specific 301
+/it-services/industry-specific/residential-computer-repair /it-services/industry-specific 301
+/it-services/industry-specific/retail-it /it-services/industry-specific 301
+/it-services/industry-specific/it-for-engineers-and-architects /it-services/industry-specific 301
+/it-services/industry-specific/supply-chain-and-logistics /it-services/industry-specific 301
+/it-services/industry-specific/emanagement-solutions /it-services/industry-specific 301
+/it-services/industry-specific/it-for-nonprofits /it-services/industry-specific 301
+/understanding-technology /blog 301
+/understanding-technology/* /blog 301
+/news-a-events /blog 301
+/news-a-events/* /blog 301
+/downloads /contact 301
+/10-benefits /contact 301
+/home/login-logout /support 301
+/home/create-an-account /support 301
+/home/sitemap / 301
+/forgot-password /support 301
+/forgot-username /support 301

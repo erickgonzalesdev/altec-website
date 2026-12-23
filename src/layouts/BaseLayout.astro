@@ -1,33 +1,64 @@
 ---
-import { GeistSans } from 'geist/font/sans';
-// Import other Geist variants as needed: GeistMono, GeistSerif, etc.
-// Branding: override CSS variables for ALTEC colors while keeping Geist structure
-const { title = 'ALTEC Solutions | Managed IT Springfield MO', description = 'Proactive managed IT services for Springfield and Missouri businesses.' } = Astro.props;
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../config/site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'ALTEC Solutions | Managed IT Springfield MO',
+  description = 'Proactive managed IT services for Springfield and Missouri businesses.',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, site.url).toString();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: site.name,
+  url: site.url,
+  telephone: site.phoneDisplay,
+  email: site.supportEmail,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.regionCode,
+    postalCode: site.address.postalCode,
+    addressCountry: 'US',
+  },
+  areaServed: 'Missouri',
+  foundingDate: String(site.since),
+};
 ---
-<html lang="en" class={GeistSans.className}>
+
+<html lang="en">
   <head>
     <meta charset="utf-8" />
+    <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <!-- Open Graph, canonical, etc. to be added -->
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${site.url}/logo.png`} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
-    <slot />
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>
-
-<style is:global>
-  :root {
-    /* Geist design tokens adapted to ALTEC branding */
-    --background: #ffffff;
-    --foreground: #0a0a0a;
-    /* Add ALTEC primary colors, accents here */
-  }
-  body {
-    font-family: var(--font-geist-sans), system-ui, sans-serif;
-    margin: 0;
-  }
-</style>

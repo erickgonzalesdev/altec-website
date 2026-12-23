@@ -1,0 +1,31 @@
+---
+import { formattedAddress, site } from '../config/site';
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <strong>{site.name}</strong>
+      <p>Managed IT, cybersecurity, and support for small and mid-sized businesses in Springfield and Missouri since {site.since}.</p>
+      <p>{formattedAddress}<br />{site.phoneDisplay}<br />{site.hours}</p>
+    </div>
+    <div>
+      <strong>Services</strong>
+      <p><a href="/it-services/managed-it-services">Managed IT</a></p>
+      <p><a href="/it-services/security-services">Cybersecurity</a></p>
+      <p><a href="/it-services/cloud-computing-services">Cloud IT</a></p>
+      <p><a href="/it-services/data-services/backup-disaster-recovery">Backup & Recovery</a></p>
+    </div>
+    <div>
+      <strong>Clients</strong>
+      <p><a href="/support">Request support</a></p>
+      <p><a href="/support/help-desk">Help desk</a></p>
+      <p><a href={site.teamViewerUrl}>Remote session</a></p>
+      <p><a href="/contact">Contact</a></p>
+      <p><a href="/blog">Blog</a></p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    © {new Date().getFullYear()} {site.name}. All rights reserved.
+  </div>
+</footer>

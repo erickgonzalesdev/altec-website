@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { formattedAddress, site } from '../config/site';
+---
+
+<BaseLayout
+  title="About Us | Springfield, MO | ALTEC Solutions"
+  description="ALTEC Solutions has provided managed IT and computer support for Missouri businesses since 2000 from Springfield."
+>
+  <PageHero
+    eyebrow="About ALTEC"
+    title="Your partner for managed services and IT support"
+    summary={`ALTEC has served the Missouri area since ${site.since}, providing help desk support, computer support, and consulting to small and medium-sized businesses.`}
+    crumbs={[{ href: '/', label: 'Home' }, { href: '/about-us', label: 'About' }]}
+  >
+    <a class="btn btn-primary btn-lg" href="/contact">Talk with ALTEC</a>
+    <a class="btn btn-ghost btn-lg" href={site.phoneHref}>Call {site.phoneDisplay}</a>
+  </PageHero>
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2>Enterprise habits, small-business pricing</h2>
+        <p>The goal has stayed the same: give local companies the proactive practices larger organizations take for granted, without hourly billing that punishes them for asking for help.</p>
+        <p>We work as an outsourced IT department for servers, networks, workstations, and the people who use them. When something fails, we respond quickly. More often, monitoring and maintenance keep the failure from happening.</p>
+      </div>
+      <aside class="panel">
+        <h3>Visit or call</h3>
+        <p>{formattedAddress}</p>
+        <p><a href={site.phoneHref}>{site.phoneDisplay}</a></p>
+        <p>{site.hours}</p>
+      </aside>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap card-grid">
+      <article class="card">
+        <h3>Proactive support</h3>
+        <p>Prevent data loss and the business-technology disasters that start as ignored maintenance.</p>
+      </article>
+      <article class="card">
+        <h3>Round-the-clock maintenance</h3>
+        <p>24/7 access to remote and on-site remediation at a flat monthly rate.</p>
+      </article>
+      <article class="card">
+        <h3>Help desk coverage</h3>
+        <p>Fast remote computer support for the employees who keep the company running.</p>
+      </article>
+    </div>
+  </section>
+  <CtaBand title="Want a local IT partner that stays accountable?" />
+</BaseLayout>

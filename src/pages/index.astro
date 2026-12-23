@@ -1,18 +1,145 @@
 ---
-// Homepage - conversion optimized
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../config/site';
+import { featuredServices } from '../data/services';
 ---
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Managed IT Services | Springfield, MO | ALTEC Solutions</title>
-    <meta name="description" content="Proactive managed IT and computer support for small and mid-sized businesses in Springfield, MO and the Missouri area. Flat-rate plans, 24/7 support since 2000." />
-  </head>
-  <body>
-    <h1>Managed IT for Springfield Businesses</h1>
-    <p>Less downtime. Predictable costs. Proactive support so you can focus on your business.</p>
-    <!-- Conversion-focused structure to be expanded -->
-  </body>
-</html>
+
+<BaseLayout
+  title="Managed IT Services | Springfield, MO | ALTEC Solutions"
+  description="Proactive managed IT and computer support for small and mid-sized businesses in Springfield, MO and the Missouri area. Flat-rate plans, 24/7 support since 2000."
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Springfield, Missouri · Since {site.since}</p>
+        <h1>Managed IT for Springfield businesses</h1>
+        <p class="lede">Less downtime. Predictable costs. One local team that monitors, supports, and secures the systems your company already runs.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="/contact">Talk through your IT</a>
+          <a class="btn btn-ghost btn-lg" href={site.phoneHref}>Call {site.phoneDisplay}</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <p class="eyebrow">What a first conversation covers</p>
+        <p class="stat">Flat-rate support, scoped to your environment</p>
+        <ul class="list">
+          <li>Current downtime, vendors, and support load</li>
+          <li>Security, backup, and after-hours coverage</li>
+          <li>Whether a monthly plan is a fit</li>
+        </ul>
+        <p><a class="btn btn-primary" href="/contact">Start the conversation</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="proof-strip" aria-label="ALTEC facts">
+    <div class="wrap proof-row">
+      <article>
+        <p class="stat">Since {site.since}</p>
+        <p class="muted">Managed IT for Missouri businesses from a Springfield office.</p>
+      </article>
+      <article>
+        <p class="stat">Flat-rate plans</p>
+        <p class="muted">Covered support is budgeted monthly, without surprise repair invoices.</p>
+      </article>
+      <article>
+        <p class="stat">24/7 support</p>
+        <p class="muted">Help desk and remote coverage when a machine or app fails.</p>
+      </article>
+      <article>
+        <p class="stat">Local team</p>
+        <p class="muted">{site.address.street}, {site.address.city}.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>A short path from first call to a clear plan</h2>
+      </div>
+      <div class="steps">
+        <article class="card">
+          <p class="step-index">01</p>
+          <h3>Tell us the environment</h3>
+          <p class="muted">Call or send a note with the systems, users, and problems that keep interrupting the workday.</p>
+        </article>
+        <article class="card">
+          <p class="step-index">02</p>
+          <h3>We review coverage and risk</h3>
+          <p class="muted">ALTEC looks at support load, security, backup, and vendors so the recommendation matches what you actually run.</p>
+        </article>
+        <article class="card">
+          <p class="step-index">03</p>
+          <h3>You get a flat-rate option</h3>
+          <p class="muted">If managed IT is a fit, the monthly plan covers monitoring, maintenance, and a real support path for employees.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Outcomes</p>
+        <h2>What owners actually feel</h2>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Less downtime</h3>
+          <p class="muted">Catch failing hardware, missed patches, and user issues before they stall the workday.</p>
+        </article>
+        <article class="card">
+          <h3>Predictable costs</h3>
+          <p class="muted">Replace break-fix billing with a flat-rate plan built around the systems you already run.</p>
+        </article>
+        <article class="card">
+          <h3>A real support path</h3>
+          <p class="muted">Employees get a help desk. Existing clients get phone, email, and a remote session.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Services</p>
+        <h2>The work behind a quieter IT day</h2>
+      </div>
+      <div class="card-grid">
+        {featuredServices.map((service) => (
+          <article class="card">
+            <h3><a href={service.href}>{service.title}</a></h3>
+            <p class="muted">{service.body}</p>
+            <p><a href={service.href}>View service</a></p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Who we help</p>
+        <h2>Built for SMBs with too much technology and not enough spare time</h2>
+        <p class="lede">ALTEC supports Missouri companies that need enterprise habits without an enterprise IT department. That includes teams with no internal IT and teams that already have staff who need backup.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/contact">Talk through your IT</a>
+          <a class="btn btn-ghost" href="/it-services/industry-specific">See industry support</a>
+        </div>
+      </div>
+      <div class="panel">
+        <p class="eyebrow">Existing clients</p>
+        <h3>Need help now?</h3>
+        <p class="muted">Call {site.phoneDisplay}, email the help desk, or start a remote session.</p>
+        <p><a class="btn btn-secondary" href="/support">Get client support</a></p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

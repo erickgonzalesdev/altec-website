@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { formattedAddress, site } from '../config/site';
+
+const formAction = site.contactFormAction || undefined;
+---
+
+<BaseLayout
+  title="Contact Us for Service & Support | Springfield, MO | ALTEC Solutions"
+  description="Call ALTEC at (417) 862-6136 or send a note about managed IT, support, or a new project in Springfield and Missouri."
+>
+  <PageHero
+    eyebrow="Contact"
+    title="Talk with ALTEC"
+    summary="Call if you need a quick answer. If you prefer a written note, send the form and we will follow up about your environment and whether a flat-rate plan fits."
+    crumbs={[{ href: '/', label: 'Home' }, { href: '/contact', label: 'Contact' }]}
+  >
+    <a class="btn btn-primary btn-lg" href={site.phoneHref}>Call {site.phoneDisplay}</a>
+    <a class="btn btn-ghost btn-lg" href={`mailto:${site.supportEmail}`}>Email {site.supportEmail}</a>
+  </PageHero>
+  <section class="section">
+    <div class="wrap contact-layout">
+      <aside class="panel contact-direct">
+        <p class="eyebrow">Fastest path</p>
+        <h2>Call the Springfield office</h2>
+        <a class="phone-display" href={site.phoneHref}>{site.phoneDisplay}</a>
+        <p class="muted">{formattedAddress}</p>
+        <p class="muted">{site.hours}</p>
+        <p class="muted">Have the company name, user count, and the issue or project ready if you can. We will follow up with next steps.</p>
+        <p><a class="btn btn-primary" href={site.phoneHref}>Call now</a></p>
+        <p><a href="/support">Existing client? Get support</a></p>
+      </aside>
+      <form class="form-card" method="post" action={formAction} data-contact-form data-fallback-email={site.supportEmail}>
+        <p class="eyebrow">Written note</p>
+        <h2>Send the details</h2>
+        <label for="name">Name</label>
+        <input id="name" name="name" autocomplete="name" required />
+        <label for="company">Company</label>
+        <input id="company" name="company" autocomplete="organization" />
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required />
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" />
+        <label for="message">How can we help?</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+        <button class="btn btn-primary" type="submit">Send message</button>
+        {!formAction && (
+          <p class="muted">Submitting opens an email to {site.supportEmail}. You can also call {site.phoneDisplay}.</p>
+        )}
+        <p class="form-status" data-form-status hidden></p>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector('[data-contact-form]');
+  form?.addEventListener('submit', (event) => {
+    if (!(form instanceof HTMLFormElement) || form.getAttribute('action')) return;
+    event.preventDefault();
+    const data = new FormData(form);
+    const email = form.getAttribute('data-fallback-email') || '';
+    const body = [
+      `Name: ${data.get('name') || ''}`,
+      `Company: ${data.get('company') || ''}`,
+      `Email: ${data.get('email') || ''}`,
+      `Phone: ${data.get('phone') || ''}`,
+      '',
+      String(data.get('message') || ''),
+    ].join('\n');
+    const status = form.querySelector('[data-form-status]');
+    if (status instanceof HTMLElement) {
+      status.hidden = false;
+      status.textContent = `If your email app did not open, call (417) 862-6136 or email ${email}.`;
+    }
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent('ALTEC website inquiry')}&body=${encodeURIComponent(body)}`;
+  });
+</script>

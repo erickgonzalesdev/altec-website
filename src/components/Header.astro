@@ -1,0 +1,46 @@
+---
+import { site } from '../config/site';
+
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const links = [
+  { href: '/it-services', label: 'Services' },
+  { href: '/it-services/industry-specific', label: 'Industries' },
+  { href: '/about-us', label: 'About' },
+  { href: '/support', label: 'Support' },
+  { href: '/contact', label: 'Contact' },
+];
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <img src="/logo.png" alt="ALTEC Solutions" width="132" height="50" />
+    </a>
+    <nav class="nav" id="mobile-nav" aria-label="Primary">
+      {links.map((link) => (
+        <a href={link.href} aria-current={pathname === link.href || pathname.startsWith(`${link.href}/`) ? 'page' : undefined}>
+          {link.label}
+        </a>
+      ))}
+    </nav>
+    <div class="header-actions">
+      <a class="phone-link" href={site.phoneHref}>{site.phoneDisplay}</a>
+      <a class="btn btn-ghost" href="/support">Client Support</a>
+      <a class="btn btn-primary" href="/contact">Talk to ALTEC</a>
+    </div>
+    <button class="btn btn-ghost nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
+      Menu
+    </button>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector('.site-header');
+  const toggle = document.querySelector('.nav-toggle');
+  toggle?.addEventListener('click', () => {
+    const open = header?.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.textContent = open ? 'Close' : 'Menu';
+  });
+</script>
