@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { site } from '../../config/site';
+
+const ticketAction = site.haloTicketEndpoint || undefined;
+---
+
+<BaseLayout
+  title="IT Help Desk | Manage Your Tickets | Springfield, MO | ALTEC Solutions"
+  description="ALTEC help desk for Springfield clients. Call, email a ticket, start a remote session, or use the Halo portal when it is connected."
+>
+  <PageHero
+    eyebrow="Help Desk"
+    title="ALTEC Help Desk"
+    summary="Open 24/7. Use the path that is fastest for the issue in front of you."
+    crumbs={[
+      { href: '/', label: 'Home' },
+      { href: '/support', label: 'Support' },
+      { href: '/support/help-desk', label: 'Help Desk' },
+    ]}
+  />
+  <section class="section">
+    <div class="wrap split">
+      <form class="form-card" method="post" action={ticketAction} data-ticket-form data-fallback-email={site.supportEmail}>
+        <h2>Quick ticket</h2>
+        <label for="ticket-name">Name</label>
+        <input id="ticket-name" name="name" required />
+        <label for="ticket-email">Email</label>
+        <input id="ticket-email" name="email" type="email" required />
+        <label for="ticket-details">What happened?</label>
+        <textarea id="ticket-details" name="details" rows="6" required></textarea>
+        <button class="btn btn-primary" type="submit">Submit ticket</button>
+        {!ticketAction && (
+          <p class="muted">Submitting opens an email to {site.supportEmail}. For urgent issues, call {site.phoneDisplay}.</p>
+        )}
+        <p class="form-status" data-form-status hidden></p>
+      </form>
+      <aside class="panel">
+        <h2>Other ways in</h2>
+        <p><a href={site.phoneHref}>{site.phoneDisplay}</a></p>
+        <p><a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></p>
+        <p><a href={site.teamViewerUrl}>Start a remote session</a></p>
+        {site.haloPortalUrl ? (
+          <p><a href={site.haloPortalUrl}>Open client portal</a></p>
+        ) : (
+          <p>Client portal access will be added here.</p>
+        )}
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector('[data-ticket-form]');
+  form?.addEventListener('submit', (event) => {
+    if (!(form instanceof HTMLFormElement) || form.getAttribute('action')) return;
+    event.preventDefault();
+    const data = new FormData(form);
+    const email = form.getAttribute('data-fallback-email') || '';
+    const body = [
+      `Name: ${data.get('name') || ''}`,
+      `Email: ${data.get('email') || ''}`,
+      '',
+      String(data.get('details') || ''),
+    ].join('\n');
+    const status = form.querySelector('[data-form-status]');
+    if (status instanceof HTMLElement) {
+      status.hidden = false;
+      status.textContent = `If your email app did not open, call (417) 862-6136 or email ${email}.`;
+    }
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent('ALTEC support ticket')}&body=${encodeURIComponent(body)}`;
+  });
+</script>

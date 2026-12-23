@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { featuredServices } from '../../data/services';
+---
+
+<BaseLayout
+  title="IT Services | Springfield, MO | ALTEC Solutions"
+  description="Managed IT, cybersecurity, cloud, help desk, and backup services for Springfield and Missouri businesses."
+>
+  <PageHero
+    eyebrow="IT Services"
+    title="IT services that keep the business moving"
+    summary="ALTEC covers the systems Missouri SMBs actually run: users, servers, security, cloud tools, and recovery."
+    crumbs={[{ href: '/', label: 'Home' }, { href: '/it-services', label: 'Services' }]}
+  />
+  <section class="section">
+    <div class="wrap card-grid">
+      {featuredServices.map((service) => (
+        <article class="card">
+          <h2><a href={service.href}>{service.title}</a></h2>
+          <p>{service.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>

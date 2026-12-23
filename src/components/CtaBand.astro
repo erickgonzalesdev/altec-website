@@ -1,0 +1,26 @@
+---
+import { site } from '../config/site';
+
+interface Props {
+  title?: string;
+  body?: string;
+}
+
+const {
+  title = 'Ready for IT that stays out of the way?',
+  body = 'Call ALTEC or send a note. We will talk through your environment, risk, and what a flat-rate plan would cover.',
+} = Astro.props;
+---
+
+<section class="section">
+  <div class="wrap cta-band">
+    <div>
+      <h2>{title}</h2>
+      <p>{body}</p>
+    </div>
+    <div>
+      <a class="btn btn-primary" href="/contact">Request a conversation</a>
+      <p><a href={site.phoneHref}>{site.phoneDisplay}</a></p>
+    </div>
+  </div>
+</section>

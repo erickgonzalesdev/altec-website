@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+---
+
+<BaseLayout
+  title="Blog | Springfield, MO | ALTEC Solutions"
+  description="IT guidance from ALTEC Solutions for Springfield and Missouri businesses."
+>
+  <PageHero
+    eyebrow="Resources"
+    title="ALTEC blog"
+    summary="Practical notes on managed IT, security, cloud costs, and continuity. Full article migration comes with the content system."
+    crumbs={[{ href: '/', label: 'Home' }, { href: '/blog', label: 'Blog' }]}
+  />
+  <section class="section">
+    <div class="wrap card-grid">
+      <article class="card">
+        <h2>Data is an asset</h2>
+        <p>Why growing companies need to treat business data as something to protect, classify, and recover.</p>
+      </article>
+      <article class="card">
+        <h2>Cloud vs. on-premise costs</h2>
+        <p>A planning view of recurring cloud costs versus the capital and labor of keeping everything in-house.</p>
+      </article>
+      <article class="card">
+        <h2>Compliance burden</h2>
+        <p>How regulated organizations can see the operational cost of the rules they already have to follow.</p>
+      </article>
+    </div>
+  </section>
+  <CtaBand title="Want these topics applied to your environment?" />
+</BaseLayout>

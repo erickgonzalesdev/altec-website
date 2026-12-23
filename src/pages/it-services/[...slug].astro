@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { servicePages } from '../../data/services';
+
+export function getStaticPaths() {
+  return servicePages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/it-services', label: 'Services' },
+];
+if (page.parent) crumbs.push(page.parent);
+crumbs.push({ href: `/it-services/${page.slug}`, label: page.title });
+---
+
+<BaseLayout title={page.seoTitle} description={page.description}>
+  <PageHero eyebrow={page.eyebrow} title={page.title} summary={page.summary} crumbs={crumbs} />
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        {page.sections.map((section) => (
+          <article class="panel" style="margin-bottom: 16px;">
+            <h2>{section.heading}</h2>
+            <p>{section.body}</p>
+          </article>
+        ))}
+      </div>
+      <aside class="hero-card">
+        <h2>What you get</h2>
+        <ul class="list">
+          {page.outcomes.map((outcome) => <li>{outcome}</li>)}
+        </ul>
+        <p><a class="btn btn-primary" href="/contact">Talk about this service</a></p>
+      </aside>
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>
