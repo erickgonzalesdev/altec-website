@@ -11,22 +11,24 @@ import CtaBand from '../../components/CtaBand.astro';
   <PageHero
     eyebrow="Resources"
     title="ALTEC blog"
-    summary="Practical notes on managed IT, security, cloud costs, and continuity. Full article migration comes with the content system."
+    summary="Practical notes on managed IT, security, cloud costs, and continuity for Springfield and Missouri businesses."
     crumbs={[{ href: '/', label: 'Home' }, { href: '/blog', label: 'Blog' }]}
-  />
+  >
+    <a class="btn btn-primary btn-lg" href="/contact">Talk through your IT</a>
+  </PageHero>
   <section class="section">
     <div class="wrap card-grid">
       <article class="card">
-        <h2>Data is an asset</h2>
-        <p>Why growing companies need to treat business data as something to protect, classify, and recover.</p>
+        <h3>Data is an asset</h3>
+        <p class="muted">Why growing companies need to treat business data as something to protect, classify, and recover.</p>
       </article>
       <article class="card">
-        <h2>Cloud vs. on-premise costs</h2>
-        <p>A planning view of recurring cloud costs versus the capital and labor of keeping everything in-house.</p>
+        <h3>Cloud vs. on-premise costs</h3>
+        <p class="muted">A planning view of recurring cloud costs versus the capital and labor of keeping everything in-house.</p>
       </article>
       <article class="card">
-        <h2>Compliance burden</h2>
-        <p>How regulated organizations can see the operational cost of the rules they already have to follow.</p>
+        <h3>Compliance burden</h3>
+        <p class="muted">How regulated organizations can see the operational cost of the rules they already have to follow.</p>
       </article>
     </div>
   </section>

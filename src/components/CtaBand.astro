@@ -15,12 +15,13 @@ const {
 <section class="section">
   <div class="wrap cta-band">
     <div>
+      <p class="eyebrow">Next step</p>
       <h2>{title}</h2>
       <p>{body}</p>
     </div>
-    <div>
-      <a class="btn btn-primary" href="/contact">Request a conversation</a>
-      <p><a href={site.phoneHref}>{site.phoneDisplay}</a></p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="/contact">Request a conversation</a>
+      <a class="btn btn-ghost btn-lg" href={site.phoneHref}>Call {site.phoneDisplay}</a>
     </div>
   </div>
 </section>

@@ -19,7 +19,10 @@ const ticketAction = site.haloTicketEndpoint || undefined;
       { href: '/support', label: 'Support' },
       { href: '/support/help-desk', label: 'Help Desk' },
     ]}
-  />
+  >
+    <a class="btn btn-primary btn-lg" href={site.phoneHref}>Call {site.phoneDisplay}</a>
+    <a class="btn btn-ghost btn-lg" href={site.teamViewerUrl}>Start a remote session</a>
+  </PageHero>
   <section class="section">
     <div class="wrap split">
       <form class="form-card" method="post" action={ticketAction} data-ticket-form data-fallback-email={site.supportEmail}>

@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { servicePages } from '../../data/services';
+import { site } from '../../config/site';
 
 export function getStaticPaths() {
   return servicePages.map((page) => ({
@@ -21,7 +22,10 @@ crumbs.push({ href: `/it-services/${page.slug}`, label: page.title });
 ---
 
 <BaseLayout title={page.seoTitle} description={page.description}>
-  <PageHero eyebrow={page.eyebrow} title={page.title} summary={page.summary} crumbs={crumbs} />
+  <PageHero eyebrow={page.eyebrow} title={page.title} summary={page.summary} crumbs={crumbs}>
+    <a class="btn btn-primary btn-lg" href="/contact">Talk about this service</a>
+    <a class="btn btn-ghost btn-lg" href={site.phoneHref}>Call {site.phoneDisplay}</a>
+  </PageHero>
   <section class="section">
     <div class="wrap split">
       <div>

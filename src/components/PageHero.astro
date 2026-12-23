@@ -29,5 +29,10 @@ const { eyebrow, title, summary, crumbs = [] } = Astro.props;
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1>{title}</h1>
     <p class="lede">{summary}</p>
+    {Astro.slots.has('default') && (
+      <div class="page-actions">
+        <slot />
+      </div>
+    )}
   </div>
 </section>

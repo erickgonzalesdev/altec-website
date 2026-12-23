@@ -8,28 +8,31 @@ const haloPortalUrl = site.haloPortalUrl;
 
 <BaseLayout
   title="Tech Support Services | Springfield, MO | ALTEC Solutions"
-  description="Request ALTEC support by phone, email, or remote session. Client portal access will connect here when Halo is wired up."
+  description="Request ALTEC support by phone, email, or remote session."
 >
   <PageHero
     eyebrow="Support"
     title="We're here to help"
-    summary="Existing clients can call, email a ticket, or start a remote session. Client portal access will be added here."
+    summary="Existing clients can call, email a ticket, or start a remote session."
     crumbs={[{ href: '/', label: 'Home' }, { href: '/support', label: 'Support' }]}
-  />
+  >
+    <a class="btn btn-primary btn-lg" href={site.phoneHref}>Call {site.phoneDisplay}</a>
+    <a class="btn btn-ghost btn-lg" href="/support/help-desk">Open a ticket</a>
+  </PageHero>
   <section class="section">
     <div class="wrap support-grid">
       <article class="card">
-        <h2>Call</h2>
+        <h3>Call</h3>
         <p>Speak with a support team member.</p>
         <p><a class="btn btn-primary" href={site.phoneHref}>{site.phoneDisplay}</a></p>
       </article>
       <article class="card">
-        <h2>Email a ticket</h2>
+        <h3>Email a ticket</h3>
         <p>Send the details and the help desk can open a ticket.</p>
         <p><a class="btn btn-secondary" href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></p>
       </article>
       <article class="card">
-        <h2>Remote session</h2>
+        <h3>Remote session</h3>
         <p>Start a TeamViewer session so a technician can work on the machine with you.</p>
         <p><a class="btn btn-ghost" href={site.teamViewerUrl}>Open remote support</a></p>
       </article>
@@ -41,7 +44,7 @@ const haloPortalUrl = site.haloPortalUrl;
       {haloPortalUrl ? (
         <p><a class="btn btn-primary" href={haloPortalUrl}>Open Halo portal</a></p>
       ) : (
-        <p>Client portal access will be available here. Until then, call, email a ticket, or start a remote session.</p>
+        <p>Call, email a ticket, or start a remote session. Portal access will appear here when it is connected.</p>
       )}
       <p><a href="/support/help-desk">Go to the help desk page</a></p>
     </div>

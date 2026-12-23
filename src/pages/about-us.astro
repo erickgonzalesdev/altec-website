@@ -14,7 +14,10 @@ import { formattedAddress, site } from '../config/site';
     title="Your partner for managed services and IT support"
     summary={`ALTEC has served the Missouri area since ${site.since}, providing help desk support, computer support, and consulting to small and medium-sized businesses.`}
     crumbs={[{ href: '/', label: 'Home' }, { href: '/about-us', label: 'About' }]}
-  />
+  >
+    <a class="btn btn-primary btn-lg" href="/contact">Talk with ALTEC</a>
+    <a class="btn btn-ghost btn-lg" href={site.phoneHref}>Call {site.phoneDisplay}</a>
+  </PageHero>
   <section class="section">
     <div class="wrap split">
       <div>

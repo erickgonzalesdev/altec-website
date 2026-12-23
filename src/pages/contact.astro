@@ -13,12 +13,27 @@ const formAction = site.contactFormAction || undefined;
   <PageHero
     eyebrow="Contact"
     title="Talk with ALTEC"
-    summary="Call if you need a quick answer. If you prefer a written note, send the form and we will follow up."
+    summary="Call if you need a quick answer. If you prefer a written note, send the form and we will follow up about your environment and whether a flat-rate plan fits."
     crumbs={[{ href: '/', label: 'Home' }, { href: '/contact', label: 'Contact' }]}
-  />
+  >
+    <a class="btn btn-primary btn-lg" href={site.phoneHref}>Call {site.phoneDisplay}</a>
+    <a class="btn btn-ghost btn-lg" href={`mailto:${site.supportEmail}`}>Email {site.supportEmail}</a>
+  </PageHero>
   <section class="section">
-    <div class="wrap split">
+    <div class="wrap contact-layout">
+      <aside class="panel contact-direct">
+        <p class="eyebrow">Fastest path</p>
+        <h2>Call the Springfield office</h2>
+        <a class="phone-display" href={site.phoneHref}>{site.phoneDisplay}</a>
+        <p class="muted">{formattedAddress}</p>
+        <p class="muted">{site.hours}</p>
+        <p class="muted">Have the company name, user count, and the issue or project ready if you can. We will follow up with next steps.</p>
+        <p><a class="btn btn-primary" href={site.phoneHref}>Call now</a></p>
+        <p><a href="/support">Existing client? Get support</a></p>
+      </aside>
       <form class="form-card" method="post" action={formAction} data-contact-form data-fallback-email={site.supportEmail}>
+        <p class="eyebrow">Written note</p>
+        <h2>Send the details</h2>
         <label for="name">Name</label>
         <input id="name" name="name" autocomplete="name" required />
         <label for="company">Company</label>
@@ -35,14 +50,6 @@ const formAction = site.contactFormAction || undefined;
         )}
         <p class="form-status" data-form-status hidden></p>
       </form>
-      <aside class="panel">
-        <h2>Direct contact</h2>
-        <p><a href={site.phoneHref}>{site.phoneDisplay}</a></p>
-        <p><a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></p>
-        <p>{formattedAddress}</p>
-        <p>{site.hours}</p>
-        <p><a href="/support">Existing client? Get support</a></p>
-      </aside>
     </div>
   </section>
 </BaseLayout>
