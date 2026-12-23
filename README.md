@@ -12,6 +12,7 @@ New conversion-optimized MSP website for ALTEC Solutions.
 1. **Conversion rate** — clear positioning, outcomes over features, strong specific CTAs, real proof near CTAs
 2. **Halo PSA integration** — client portal links, support forms, onboarding flows (API where practical)
 3. **Content system** — Ghost headless CMS or Astro content collections for marketing content
+4. **Maximum Lighthouse scores** — Performance, Accessibility, Best Practices, and SEO across all pages
 
 ## Setup
 ```bash
