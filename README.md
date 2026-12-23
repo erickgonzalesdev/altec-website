@@ -4,7 +4,7 @@ New conversion-optimized MSP website for ALTEC Solutions.
 
 ## Stack
 - [Astro](https://astro.build) (static site)
-- Cloudflare Pages
+- Cloudflare Workers static assets
 - Geist design system (Vercel) with custom branding
 - OpenSpec for specification-driven development
 
@@ -21,9 +21,12 @@ npm run dev
 ```
 
 ## Deploy
-Connect repo to Cloudflare Pages:
+Connect the repo to Cloudflare Workers Builds:
 - Build command: `npm run build`
-- Output directory: `dist`
+- Preview command: `npx wrangler preview`
+- Production deploy command: `npx wrangler deploy`
+
+Wrangler uploads the static `dist` output. Halo portal and ticket endpoints stay unset until they are ready to wire up.
 
 ## SEO
 Plan 301 redirects for existing altecusa.com URLs. Reuse as much existing content as possible.
